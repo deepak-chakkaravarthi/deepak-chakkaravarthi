@@ -1,0 +1,33 @@
+---
+interface Props {
+  name: 'luffy' | 'chopper' | 'levi' | 'naruto' | 'deku';
+  priority?: boolean;
+}
+
+const { name, priority = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const spriteFiles = {
+  luffy: 'luffy-gum-gum',
+  chopper: 'chopper-peek',
+  levi: 'levi-swing',
+  naruto: 'naruto-motion',
+  deku: 'deku-charge',
+};
+const strip = `${base}/art/${spriteFiles[name]}.webp`;
+---
+
+<div class:list={['figure', `figure--${name}`]} data-figure={name} aria-hidden="true">
+  {name === 'deku' && <div class="figure__charge"><i></i><i></i><i></i><i></i></div>}
+  <div class="figure__pose">
+    <img class="figure__strip" src={strip} width="1440" height="240" alt="" loading={priority ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+  </div>
+  {name === 'chopper' && <img class="figure__chest" src={`${base}/art/chest.webp`} width="280" height="280" alt="" loading="lazy" decoding="async" />}
+  {name === 'naruto' && ['left', 'right'].map((side) => (
+    <>
+      <div class:list={['figure__clone', `figure__clone--${side}`]}>
+        <img class="figure__strip" src={strip} width="1440" height="240" alt="" loading="lazy" decoding="async" draggable="false" />
+      </div>
+      <img class:list={['figure__smoke', `figure__smoke--${side}`]} src={`${base}/art/naruto-smoke.webp`} width="220" height="165" alt="" loading="lazy" decoding="async" />
+    </>
+  ))}
+</div>

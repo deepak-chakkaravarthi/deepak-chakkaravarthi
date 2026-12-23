@@ -1,0 +1,201 @@
+---
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/barlow-condensed/latin-800.css';
+import '@fontsource-variable/dm-sans';
+import '../styles/site.css';
+import '../styles/hero.css';
+import '../styles/figures.css';
+import Figure from '../components/Figure.astro';
+import { experience, filters, person, projects, skills } from '../data/portfolio';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const art = (file: string) => `${base}/art/${file}`;
+const resume = `${base}/deepak-chakkaravarthi-resume.pdf`;
+const nav = [
+  { id: 'home', label: 'Home' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Deepak Chakkaravarthi, backend developer specializing in Spring Boot, Laravel, REST APIs, and microservices." />
+    <meta name="theme-color" content="#0d1820" />
+    <link rel="icon" href={art('compass.webp')} />
+    <title>{person.name} · Backend Developer</title>
+    <script is:inline>
+      if ((!location.hash || location.hash === '#home') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        try {
+          if (localStorage.getItem('deepak-motion') !== 'off' && !sessionStorage.getItem('deepak-haki-seen-v2')) {
+            sessionStorage.setItem('deepak-haki-seen-v2', '1');
+            document.documentElement.dataset.intro = 'charging';
+            window.setTimeout(() => delete document.documentElement.dataset.intro, 3900);
+          }
+        } catch {
+          // The page opens directly if storage is unavailable.
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="haki-intro" aria-hidden="true">
+      <div class="haki-intro__field">
+        <i class="haki-intro__ring"></i>
+        <i class="haki-intro__ring haki-intro__ring--outer"></i>
+        <div class="haki-intro__bolts">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <span class="haki-intro__mark">✦</span>
+      </div>
+    </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#home" aria-label="Deepak Chakkaravarthi home"><span class="compass" aria-hidden="true">✦</span> Deepak<span class="brand-dot">.</span></a>
+        <nav class="nav" aria-label="Main navigation">
+          {nav.map(({ id, label }, index) => <a href={`#${id}`} data-nav={id} aria-current={index === 0 ? 'location' : undefined}>{label}</a>)}
+        </nav>
+        <div class="header-actions">
+          <button id="motion-toggle" class="motion-toggle" type="button" hidden aria-label="Pause animations" aria-pressed="false"><span class="motion-icon" aria-hidden="true"></span><span id="motion-label">Motion on</span></button>
+          <a class="header-contact" href="#contact" data-nav="contact">Contact <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <picture class="hero-art" aria-hidden="true">
+          <source media="(max-width: 680px)" srcset={art('storm-chart-mobile.webp')} />
+          <img src={art('storm-chart.webp')} width="1536" height="1024" alt="" fetchpriority="high" />
+        </picture>
+        <div class="hero-current" aria-hidden="true"></div>
+        <div class="hero-weather" aria-hidden="true">
+          <div class="hero-weather__mist"></div>
+          <div class="hero-weather__lightning"><i></i><i></i><i></i></div>
+          <div class="hero-weather__embers"></div>
+        </div>
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow"><span aria-hidden="true">✦</span> Backend developer</p>
+            <h1 id="hero-title"><span>Deepak</span><span class="hero-surname">Chakkaravarthi<span class="hero-dot">.</span></span></h1>
+            <p class="hero-pitch">{person.summary}</p>
+            <div class="button-row">
+              <a class="button button--gold" href="#projects">View projects <span aria-hidden="true">↘</span></a>
+              <a class="button button--outline" href={resume} download>Download résumé <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <div class="hero-aside">
+            <div class="hero-dial" aria-hidden="true"><i></i><i></i><b>✦</b><b>✦</b></div>
+            <div class="portrait">
+              <img src={art('deepak-headshot.webp')} alt="Professional portrait of Deepak Chakkaravarthi" width="680" height="720" decoding="async" />
+            </div>
+            <div class="hero-sparks" aria-hidden="true"><i></i><i></i><i></i></div>
+            <Figure name="luffy" priority />
+          </div>
+        </div>
+        <div class="hero-footer">
+          <div class="wrap hero-footer-inner">
+            <div class="stats" aria-label="Career highlights">
+              <p><strong>3+</strong><span>Years of experience</span></p>
+              <p><strong>{projects.length}</strong><span>Production projects</span></p>
+              <p><strong>{experience.length}</strong><span>Development teams</span></p>
+            </div>
+            <a class="scroll-link" href="#projects"><span aria-hidden="true">↓</span> Explore the work</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section projects" id="projects" aria-labelledby="projects-title">
+        <div class="wrap">
+          <div class="section-heading section-heading--figure" data-scroll-reveal>
+            <div><p class="eyebrow"><span aria-hidden="true">✦</span> Project log</p><h2 id="projects-title" aria-label="Selected work.">Selected <em>w<span class="skull-o">o</span>rk.</em></h2><p>Backend systems for events, payroll, mobile health, and more.</p></div>
+            <Figure name="chopper" />
+          </div>
+          <div class="filters" aria-label="Filter projects" role="group" hidden>
+            {filters.map(({ key, label }) => <button type="button" data-filter={key} aria-pressed={key === 'featured'}>{label}</button>)}
+          </div>
+          <p id="project-status" class="sr-only" role="status"></p>
+          <div class="project-grid" id="project-grid" data-scroll-group>
+            {projects.map((project) => (
+              <article class:list={['project-card', { 'project-card--featured': project.art }]} data-project data-groups={project.groups.join(' ')} data-featured={project.art ? 'true' : 'false'}>
+                {project.art && <img class="project-art" src={art(`${project.art}.webp`)} width="720" height="480" loading="lazy" decoding="async" alt="" />}
+                <div class="project-content">
+                  <p class="project-category">{project.category}</p>
+                  <h3>{project.name}</h3>
+                  <p class="project-summary">{project.summary}</p>
+                  <ul class="tags" aria-label="Technologies">{project.stack.map((technology) => <li>{technology}</li>)}</ul>
+                  <details class="project-details">
+                    <summary>View project <span aria-hidden="true">↗</span></summary>
+                    <p>{project.contribution}</p>
+                  </details>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section experience" id="experience" aria-labelledby="experience-title">
+        <div class="wrap levi-track" aria-hidden="true">
+          <span class="levi-track__pivot"></span>
+          <span class="levi-track__cable"></span>
+          <Figure name="levi" />
+        </div>
+        <div class="wrap experience-grid">
+          <div class="section-heading experience-heading" data-scroll-reveal>
+            <p class="eyebrow"><span aria-hidden="true">✦</span> Career route</p>
+            <h2 id="experience-title" aria-label="Work experience.">W<span class="skull-o">o</span>rk <em>experience.</em></h2>
+          </div>
+          <ol class="timeline" data-scroll-group>
+            {experience.map((role) => <li>
+              <p class="timeline-date">{role.dates}</p>
+              <h3>{role.company}</h3>
+              <p class="timeline-role">Backend Developer</p>
+              <p class="timeline-summary">{role.summary}</p>
+              <ul class="tags" aria-label="Technologies">{role.skills.map((skill) => <li>{skill}</li>)}</ul>
+            </li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section class="section skills" id="skills" aria-labelledby="skills-title">
+        <div class="wrap">
+          <div class="section-heading section-heading--figure" data-scroll-reveal>
+            <div><p class="eyebrow"><span aria-hidden="true">✦</span> Toolkit</p><h2 id="skills-title">Technical <em>skills.</em></h2></div>
+            <Figure name="naruto" />
+          </div>
+          <div class="skill-grid" data-scroll-group>
+            {skills.map((group) => <article class="skill-card"><h3>{group.title}</h3><ul class="tags">{group.items.map((skill) => <li>{skill}</li>)}</ul></article>)}
+          </div>
+          <div class="education" data-scroll-reveal>
+            <div><h3>Education</h3><p>B.E. in Computer Science <span>·</span> Anna University</p></div>
+            <div><h3>Course certificates</h3><p>Java Fundamentals <span>·</span> Spring Boot Essentials</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-panel" data-scroll-reveal>
+          <div class="section-heading">
+            <p class="eyebrow"><span aria-hidden="true">✦</span> Contact</p>
+            <h2 id="contact-title">Let’s <em>talk.</em></h2>
+            <p>Get in touch about backend engineering roles and API projects.</p>
+            <div class="button-row"><a class="button button--gold" href={`mailto:${person.email}`}>Email me <span aria-hidden="true">↗</span></a><a class="button button--outline" href={person.linkedIn}>LinkedIn <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <Figure name="deku" />
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="wrap footer-inner"><span>© {new Date().getFullYear()} {person.name}</span><a href="#home">Back to top <span aria-hidden="true">↑</span></a></div></footer>
+    <script>
+      import '../scripts/portfolio';
+    </script>
+  </body>
+</html>

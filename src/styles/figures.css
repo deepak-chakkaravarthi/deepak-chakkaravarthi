@@ -1,0 +1,32 @@
+.figure--chopper { --figure-size: clamp(86px, 12vw, 165px); right: 14px; }
+.figure--chopper .figure__pose { position: absolute; left: -4%; bottom: 3%; width: 82%; height: 82%; }
+.figure__chest { position: absolute; z-index: 3; width: 64%; height: 64%; right: 0; bottom: -1%; object-fit: contain; filter: drop-shadow(0 4px 5px #050a0fa9); }
+
+.experience { padding-top: clamp(117px, 11vw, 152px); }
+.levi-track { position: absolute; inset: 6px 0 auto; height: clamp(86px, 9vw, 117px); pointer-events: none; }
+.levi-track::before { content: ''; position: absolute; left: 8%; right: 8%; top: 10px; border-top: 1px dashed #af987241; mask-image: linear-gradient(90deg, transparent, #000 30% 70%, transparent); }
+.levi-track__pivot { position: absolute; top: 7px; left: 50%; width: 7px; height: 7px; z-index: 2; transform: translateX(-50%) rotate(45deg); border: 1px solid #e8b97c9e; background: #38474b; box-shadow: 0 0 8px #b2714070; }
+.levi-track__cable { position: absolute; z-index: 1; top: 10px; left: 50%; width: 1px; height: 1px; transform-origin: left center; opacity: 0; background: linear-gradient(90deg, #eccc92ba, #ddd9c6dc); }
+.levi-track .figure--levi { --figure-size: clamp(66px, 8.5vw, 109px); left: 0; top: 0; }
+.levi-track .figure--levi::before { display: none; }
+.levi-track .figure__pose { transform-origin: 50% 19%; }
+.levi-track .figure--levi:not([style]) { left: calc(9% - var(--figure-size) / 2); top: 14%; }
+
+.figure--deku .figure__pose { position: relative; z-index: 1; }
+.figure__charge { position: absolute; z-index: 0; inset: -9% -16% -5%; opacity: 0; visibility: hidden; pointer-events: none; transform-origin: 50% 76%; filter: drop-shadow(0 0 8px #42ca878b); }
+.figure__charge::before { content: ''; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(ellipse at 50% 71%, #89ffd66b, #2acb8190 24%, #298a6152 39%, transparent 70%); }
+.figure__charge::after { content: ''; position: absolute; bottom: 9%; left: 20%; width: 60%; height: 13%; border: 1px solid #80ffbe; border-radius: 50%; box-shadow: 0 0 12px #31ffa289, inset 0 0 11px #54ecad5e; }
+.figure__charge i { position: absolute; width: 45%; height: 64%; clip-path: var(--haki-bolt); background: linear-gradient(60deg, #14bc79 8%, #50f7a6 39%, #cbfff1 76%, #41ed93); }
+.figure__charge i:first-child { left: 6%; bottom: 13%; rotate: -32deg; }
+.figure__charge i:nth-child(2) { bottom: 11%; right: 5%; rotate: 141deg; }
+.figure__charge i:nth-child(3) { top: 7%; right: 4%; rotate: -12deg; scale: .66; }
+.figure__charge i:nth-child(4) { left: -6%; top: 3%; rotate: 181deg; scale: .59; }
+@media (max-width: 680px) {
+  .experience { padding-top: 117px; }
+  .experience-heading { padding-right: 0; }
+  .levi-track { top: 12px; }
+  .figure--chopper { right: 2px; }
+  .projects .section-heading--figure p:not(.eyebrow) { max-width: min(22ch, calc(100vw - 174px)); }
+  .contact-panel { padding-bottom: 16px; }
+  .contact-panel .figure--deku { position: relative; right: auto; bottom: auto; margin: 18px 6px 0 auto; }
+}
