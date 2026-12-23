@@ -1,0 +1,17 @@
+{
+  "name": "deepak-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.2.0",
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "astro": "5.18.2",
+    "gsap": "3.15.1"
+  }
+}
